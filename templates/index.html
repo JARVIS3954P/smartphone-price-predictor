@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smartphones Price Predictor - AI Inference Engine</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glass-bg-decor decor-1"></div>
+    <div class="glass-bg-decor decor-2"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar Dashboard Info -->
+        <aside class="dashboard-sidebar">
+            <div class="brand-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="2" width="20" height="28" rx="4" stroke="url(#logoGrad)" stroke-width="2.5" />
+                    <circle cx="16" cy="27" r="1.5" fill="url(#logoGrad)" />
+                    <path d="M11 6H21" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" />
+                    <defs>
+                        <linearGradient id="logoGrad" x1="6" y1="2" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#6366f1" />
+                            <stop offset="1" stop-color="#a855f7" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>SpecPulse</h1>
+            </div>
+            
+            <p class="tagline">Supervised AI Smartphone Pricing Engine</p>
+            
+            <!-- Quick Presets Panel -->
+            <div class="preset-section">
+                <h3>Load Spec Preset</h3>
+                <div class="preset-buttons">
+                    <button type="button" class="btn-preset" data-preset="premium">
+                        <span class="icon">✨</span> Ultra-Premium
+                    </button>
+                    <button type="button" class="btn-preset" data-preset="midrange">
+                        <span class="icon">⚡</span> Mid-Range
+                    </button>
+                    <button type="button" class="btn-preset" data-preset="budget">
+                        <span class="icon">🏷️</span> Entry/Budget
+                    </button>
+                </div>
+            </div>
+
+            <!-- Prominent Prediction Card -->
+            <div class="prediction-card">
+                <h2>Predicted Price</h2>
+                <div class="price-wrapper">
+                    <span class="currency">₹</span>
+                    <span id="price-display">0</span>
+                </div>
+                <div class="confidence-indicator">
+                    <div class="confidence-bar-outer">
+                        <div class="confidence-bar-inner" style="width: 97.2%;"></div>
+                    </div>
+                    <span class="confidence-text">Model Confidence: 97.20% R²</span>
+                </div>
+                <div class="classification-badge" id="tier-badge">Awaiting Input...</div>
+                <div class="model-meta">
+                    <p>Powered by <strong>Random Forest Regressor</strong></p>
+                    <p>Standardized feature scaling & target log-transformation pipeline.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Input Form Area -->
+        <main class="spec-form-area">
+            <form id="prediction-form" class="spec-form">
+                <!-- Navigation Tabs -->
+                <nav class="form-tabs">
+                    <button type="button" class="tab-btn active" data-tab="general">
+                        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        General
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="screen">
+                        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                        Display
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="hardware">
+                        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                        Performance
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="camera">
+                        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        Cameras
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="utility">
+                        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        Battery & Slot
+                    </button>
+                </nav>
+
+                <!-- Tab Contents -->
+                <div class="tab-content-container">
+                    
+                    <!-- Tab 1: General Info -->
+                    <section class="tab-panel active" id="general">
+                        <h2>General Information</h2>
+                        <p class="panel-desc">Define the brand identity, Operating System, and physical design details.</p>
+                        
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="brand">Brand Manufacturer</label>
+                                <select name="brand" id="brand" required>
+                                    {% for brand in brands %}
+                                    <option value="{{ brand }}" {% if brand == 'Samsung' %}selected{% endif %}>{{ brand }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="rating">Expert Rating (60 - 90)</label>
+                                <div class="slider-wrapper">
+                                    <input type="range" name="rating" id="rating" min="60" max="90" value="78" step="1">
+                                    <span class="slider-val" id="rating-val">78</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="os_type">Operating System</label>
+                                <select name="os_type" id="os_type" required>
+                                    {% for os in os_types %}
+                                    <option value="{{ os }}" {% if os == 'Android' %}selected{% endif %}>{{ os }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="os_version">OS Version</label>
+                                <input type="number" name="os_version" id="os_version" min="1" max="20" value="13" step="0.5" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" name="is_foldable" id="is_foldable">
+                                <span class="slider-toggle"></span>
+                                <span class="toggle-label">Foldable Form Factor (Dual Screen Display)</span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- Tab 2: Display Specs -->
+                    <section class="tab-panel" id="screen">
+                        <h2>Display Specifications</h2>
+                        <p class="panel-desc">Resolution and refresh rates dictate the visual fidelity and play a key role in pricing.</p>
+                        
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="screen_size_inches">Screen Size (inches)</label>
+                                <input type="number" name="screen_size_inches" id="screen_size_inches" min="3.0" max="8.5" value="6.6" step="0.05" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="refresh_rate_hz">Refresh Rate (Hz)</label>
+                                <select name="refresh_rate_hz" id="refresh_rate_hz" required>
+                                    <option value="60">60 Hz (Standard)</option>
+                                    <option value="90">90 Hz (Fluid)</option>
+                                    <option value="120" selected>120 Hz (Ultra Smooth)</option>
+                                    <option value="144">144 Hz (Gaming)</option>
+                                    <option value="165">165 Hz (Extreme Gaming)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="display_width_px">Resolution Width (pixels)</label>
+                                <input type="number" name="display_width_px" id="display_width_px" min="480" max="3000" value="1080" required>
+                                <span class="helper-text">e.g. 1080 (Full HD), 1440 (2K QHD), 720 (HD)</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="display_height_px">Resolution Height (pixels)</label>
+                                <input type="number" name="display_height_px" id="display_height_px" min="800" max="4000" value="2400" required>
+                                <span class="helper-text">e.g. 2400 (FHD+), 3200 (QHD+)</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tab 3: Performance (RAM & Storage) -->
+                    <section class="tab-panel" id="hardware">
+                        <h2>Performance & Storage</h2>
+                        <p class="panel-desc">RAM capabilities and internal storage capacity drive application performance and tier pricing.</p>
+                        
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="ram_gb">RAM Capacity (GB)</label>
+                                <select name="ram_gb" id="ram_gb" required>
+                                    <option value="4">4 GB</option>
+                                    <option value="6">6 GB</option>
+                                    <option value="8" selected>8 GB</option>
+                                    <option value="12">12 GB</option>
+                                    <option value="16">16 GB</option>
+                                    <option value="24">24 GB</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="rom_gb">Internal Storage / ROM (GB)</label>
+                                <select name="rom_gb" id="rom_gb" required>
+                                    <option value="32">32 GB</option>
+                                    <option value="64">64 GB</option>
+                                    <option value="128" selected>128 GB</option>
+                                    <option value="256">256 GB</option>
+                                    <option value="512">512 GB</option>
+                                    <option value="1024">1024 GB (1 TB)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tab 4: Cameras -->
+                    <section class="tab-panel" id="camera">
+                        <h2>Camera Architecture</h2>
+                        <p class="panel-desc">Resolutions of secondary and tertiary sensors are strong proxies for high-end optical systems.</p>
+                        
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="primary_rear_mp">Primary Rear Camera (MP)</label>
+                                <input type="number" name="primary_rear_mp" id="primary_rear_mp" min="2" max="200" value="50" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="front_mp">Front Selfie Camera (MP)</label>
+                                <input type="number" name="front_mp" id="front_mp" min="2" max="60" value="16" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="secondary_rear_mp">Secondary Rear Camera (MP)</label>
+                                <input type="number" name="secondary_rear_mp" id="secondary_rear_mp" min="0" max="64" value="8" required>
+                                <span class="helper-text">Set to 0 if none. Premium phones have high-MP secondary lenses.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="tertiary_rear_mp">Tertiary Rear Camera (MP)</label>
+                                <input type="number" name="tertiary_rear_mp" id="tertiary_rear_mp" min="0" max="64" value="2" required>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tab 5: Battery & Storage Expandability -->
+                    <section class="tab-panel" id="utility">
+                        <h2>Battery & Slot Capabilities</h2>
+                        <p class="panel-desc">Battery capacities, fast charging speeds, and card slot expandability.</p>
+                        
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="battery_capacity_mah">Battery Capacity (mAh)</label>
+                                <input type="number" name="battery_capacity_mah" id="battery_capacity_mah" min="1500" max="7000" value="5000" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fast_charging_w">Fast Charging Speed (Watts)</label>
+                                <input type="number" name="fast_charging_w" id="fast_charging_w" min="0" max="240" value="33" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" name="has_fast_charging" id="has_fast_charging" checked>
+                                <span class="slider-toggle"></span>
+                                <span class="toggle-label">Supports Fast Charging</span>
+                            </label>
+                        </div>
+
+                        <hr class="separator">
+
+                        <div class="grid-2">
+                            <div class="form-group checkbox-group-column">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="has_card_slot" id="has_card_slot" checked>
+                                    <span class="slider-toggle"></span>
+                                    <span class="toggle-label">Has Expandable Card Slot</span>
+                                </label>
+                                <label class="toggle-switch hybrid-toggle">
+                                    <input type="checkbox" name="is_hybrid_slot" id="is_hybrid_slot">
+                                    <span class="slider-toggle"></span>
+                                    <span class="toggle-label">Is Hybrid SIM/Card Slot</span>
+                                </label>
+                            </div>
+                            <div class="form-group card-capacity-group">
+                                <label for="card_capacity_gb">Max Expandable Capacity (GB)</label>
+                                <select name="card_capacity_gb" id="card_capacity_gb">
+                                    <option value="0">None</option>
+                                    <option value="256">256 GB</option>
+                                    <option value="512">512 GB</option>
+                                    <option value="1024" selected>1024 GB (1 TB)</option>
+                                    <option value="2048">2048 GB (2 TB)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Form Controls -->
+                <div class="form-footer">
+                    <button type="submit" class="btn-predict">
+                        <span class="btn-text">Predict Market Price</span>
+                        <div class="loader" id="btn-loader"></div>
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

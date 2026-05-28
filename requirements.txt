@@ -1,0 +1,48 @@
+# =========================
+# CORE NUMERICAL COMPUTING
+# =========================
+numpy
+scipy
+
+# =========================
+# DATA HANDLING
+# =========================
+pandas
+
+# =========================
+# VISUALIZATION
+# =========================
+matplotlib
+seaborn
+
+# =========================
+# MACHINE LEARNING
+# =========================
+scikit-learn
+
+# =========================
+# CLASS IMBALANCE HANDLING
+# =========================
+imbalanced-learn
+
+# =========================
+# MODEL SAVING
+# =========================
+joblib
+
+# =========================
+# NOTEBOOK SUPPORT
+# =========================
+jupyter
+ipykernel
+
+# =========================
+# EXCEL / CSV SUPPORT
+# =========================
+openpyxl
+
+# =========================
+# OPTIONAL BOOSTING LIBRARIES
+# =========================
+xgboost
+lightgbm
